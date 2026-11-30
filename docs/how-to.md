@@ -45,13 +45,15 @@ or `satisfies` so no assertion is needed at all.
 
 ## Update vendored policy in a consumer repo
 
-Bump the vendored tree from this repo (upstream-owned for TypeScript; the
-Python kit is adaptable). From the consumer repo, with the installed copy
-already reviewed:
+Bump the vendored tree to a newer release tag (upstream-owned for TypeScript;
+the Python kit is adaptable). Each vendored copy records the tag it came from in
+`UPSTREAM.md`, so read that first to see what you are on. From the consumer
+repo, with the installed copy already reviewed:
 
 ```bash
-bash /path/to/anti-slop-tools/setup/install-anti-slop.sh tools/oxlint/anti-slop --force
-bash /path/to/anti-slop-tools/setup/install-anti-slop-python.sh tools/anti-slop-python --force
+cat tools/oxlint/anti-slop/UPSTREAM.md        # the tag you are on now
+install-anti-slop.sh tools/oxlint/anti-slop --tag vX.Y.Z --force
+install-anti-slop-python.sh tools/anti-slop-python --tag vX.Y.Z --force
 ```
 
 Compare the diff against any locally adapted copy, then re-run the lanes.

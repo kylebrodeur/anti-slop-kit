@@ -63,15 +63,18 @@ lane adds the evidence gaps.
 ## Vendoring
 
 anti-slop-python is **vendored, not depended upon**: the copy is meant to be
-read and adapted. Run the installer from the source repo root:
+read and adapted. The installer fetches a release tag from GitHub and copies it
+in. Run it from the root of the consumer repo (the default destination is
+relative to where you run it):
 
 ```bash
-bash /path/to/anti-slop-tools/setup/install-anti-slop-python.sh
+install-anti-slop-python.sh [dest-dir] [--tag vX.Y.Z]
 ```
 
 It copies `anti-slop-python/` into the target repo (`tools/anti-slop-python/` by
-default), merges the `[tool.ruff]` policy if none exists, and prints the
-remaining wiring steps (pre-commit, CI, `ast-grep`/`ruff` dev-deps).
+default), writes `UPSTREAM.md` recording the tag, and prints the remaining
+wiring steps (pre-commit, CI, `ast-grep`/`ruff` dev-deps). Existing Ruff
+config is never overwritten.
 
 ## Suppressing deliberately
 

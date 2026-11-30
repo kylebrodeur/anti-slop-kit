@@ -31,14 +31,15 @@ JSON
 ## 2. Vendor the TypeScript policy
 
 ```bash
-bash /path/to/anti-slop-tools/setup/install-anti-slop.sh
+install-anti-slop.sh
 ```
 
 Expected output:
 
 ```
+⬇️   Fetching kylebrodeur/anti-slop-kit at tag v0.1.0 from GitHub...
 📦  Vendoring anti-slop plugin -> tools/oxlint/anti-slop
-📋  No Oxlint config found: write one wiring tools/oxlint/anti-slop (see .../anti-slop/README.md).
+📋  No Oxlint config found: write one wiring tools/oxlint/anti-slop (see https://github.com/kylebrodeur/anti-slop-kit/blob/v0.1.0/anti-slop/README.md).
 🧠  Installing anti-slop guidance skill -> /tmp/consumer/.claude/skills/anti-slop/SKILL.md
 
 ✅  Plugin vendored. Remaining manual steps:
@@ -162,7 +163,7 @@ your repo, fix the rule in its own repo, where the change is reviewable.
 The Python policy vendors the same way:
 
 ```bash
-bash /path/to/anti-slop-tools/setup/install-anti-slop-python.sh
+install-anti-slop-python.sh
 ```
 
 It brings the ruff families, the ast-grep evidence rules, and the

@@ -1,18 +1,21 @@
 # RUNBOOK: anti-slop-tools
 
 The operator's reference: the full command surface, every error string and its
-fix, and the verification gates. Checked 2026-10-22.
+fix, and the verification gates. Checked 2026-11-30.
 
 ## Command surface (complete)
 
-Consumer-side commands, run in the consumer repo:
+Consumer-side commands, run in the consumer repo. The installers fetch a pinned
+release tag, so they are run by path from any checkout of this repo, or
+downloaded once from the tag; they do not need to sit next to the policy:
 
 ```bash
-# Vendor the TypeScript plugin and its skill
-bash /path/to/anti-slop-tools/setup/install-anti-slop.sh [dest-dir] [--force]
+# Vendor the TypeScript plugin and its skill. It fetches the release tag
+# (default v0.1.0) from GitHub and records it in <dest>/UPSTREAM.md.
+install-anti-slop.sh [dest-dir] [--tag vX.Y.Z] [--force] [--local]
 
 # Vendor the Python policy and its skill
-bash /path/to/anti-slop-tools/setup/install-anti-slop-python.sh [dest-dir] [--force]
+install-anti-slop-python.sh [dest-dir] [--tag vX.Y.Z] [--force] [--local]
 
 # TypeScript lint lane
 npm run lint:anti-slop                       # or: oxlint -c oxlint.config.ts src
@@ -50,11 +53,19 @@ shellcheck -x setup/install-anti-slop.sh setup/install-anti-slop-python.sh
 
 ## Installer guards and their fixes
 
-- `❌  No plugin source at $PLUGIN_SRC: run this from anti-slop-tools/setup.`
-  Fix: the installer resolves its source relative to its own location. Run it
-  from the vendored checkout (`bash /path/to/anti-slop-tools/setup/install-anti-slop.sh`), not from a copy that lost the sibling `anti-slop/` directory.
-- `❌  No policy source at $POLICY_SRC: run this from anti-slop-tools/setup.`
-  Fix: same as above for the Python installer.
+- `❌  --tag needs a value, for example --tag v0.1.0`
+  Fix: pass a tag after `--tag`, or use `--tag=v0.1.0`.
+- `❌  Could not clone kylebrodeur/anti-slop-kit at tag <tag>`
+  Fix: the tag does not exist, or the network is down. List the real tags with
+  `git ls-remote --tags https://github.com/kylebrodeur/anti-slop-kit`.
+- `❌  No plugin source at <path>: is tag <tag> complete?` and the Python
+  equivalent `❌  No policy source at <path>: is tag <tag> complete?`
+  Fix: the tag was cut from a tree without the policy directory. Use a newer
+  tag.
+- `⚠️   Using local uncommitted source from <path> (--local override)`
+  Not an error: `--local` copies this checkout's working tree, not a release.
+  The provenance record says so (`source: local checkout, uncommitted, not a
+  release`). Use it only to try a change before tagging.
 - `❌  $DEST already exists. Review the diff, then re-run with --force to overwrite.`
   Not an error: a guard against clobbering a locally adapted copy. Fix:
   compare the diff first, then re-run with `--force`.
