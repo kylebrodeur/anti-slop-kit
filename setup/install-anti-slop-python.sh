@@ -4,7 +4,7 @@
 # anti-slop-python is vendored from GitHub release tags, not depended upon.
 #
 # Run from the root of the project that should receive the policy:
-#   install-anti-slop-python.sh [dest-dir] [--tag v0.1.0] [--force] [--local]
+#   install-anti-slop-python.sh [dest-dir] [--tag v0.2.0] [--force] [--local]
 #
 # dest-dir defaults to tools/anti-slop-python.
 #
@@ -14,7 +14,7 @@
 set -euo pipefail
 
 REPO="kylebrodeur/anti-slop-kit"
-DEFAULT_TAG="v0.1.0"
+DEFAULT_TAG="v0.2.0"
 TAG="$DEFAULT_TAG"
 DEST="tools/anti-slop-python"
 FORCE=0

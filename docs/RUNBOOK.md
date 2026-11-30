@@ -11,7 +11,7 @@ downloaded once from the tag; they do not need to sit next to the policy:
 
 ```bash
 # Vendor the TypeScript plugin and its skill. It fetches the release tag
-# (default v0.1.0) from GitHub and records it in <dest>/UPSTREAM.md.
+# (default v0.2.0) from GitHub and records it in <dest>/UPSTREAM.md.
 install-anti-slop.sh [dest-dir] [--tag vX.Y.Z] [--force] [--local]
 
 # Vendor the Python policy and its skill
@@ -53,8 +53,8 @@ shellcheck -x setup/install-anti-slop.sh setup/install-anti-slop-python.sh
 
 ## Installer guards and their fixes
 
-- `❌  --tag needs a value, for example --tag v0.1.0`
-  Fix: pass a tag after `--tag`, or use `--tag=v0.1.0`.
+- `❌  --tag needs a value, for example --tag v0.2.0`
+  Fix: pass a tag after `--tag`, or use `--tag=v0.2.0`.
 - `❌  Could not clone kylebrodeur/anti-slop-kit at tag <tag>`
   Fix: the tag does not exist, or the network is down. List the real tags with
   `git ls-remote --tags https://github.com/kylebrodeur/anti-slop-kit`.

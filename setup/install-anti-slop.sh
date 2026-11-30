@@ -4,7 +4,7 @@
 # anti-slop is vendored from GitHub release tags, not an npm dependency.
 #
 # Run from the root of the project that should receive the plugin:
-#   install-anti-slop.sh [dest-dir] [--tag v0.1.0] [--force] [--local]
+#   install-anti-slop.sh [dest-dir] [--tag v0.2.0] [--force] [--local]
 #
 # dest-dir defaults to tools/oxlint/anti-slop (pass another relative path when
 # the repo has an established tooling layout).
@@ -20,7 +20,7 @@ OXLINT_VERSION="1.85.0"
 PLUGINS_VERSION="1.80.0"
 
 REPO="kylebrodeur/anti-slop-kit"
-DEFAULT_TAG="v0.1.0"
+DEFAULT_TAG="v0.2.0"
 TAG="$DEFAULT_TAG"
 DEST="tools/oxlint/anti-slop"
 FORCE=0

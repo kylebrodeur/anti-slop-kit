@@ -37,12 +37,12 @@ install-anti-slop.sh
 Expected output:
 
 ```
-⬇️   Fetching kylebrodeur/anti-slop-kit at tag v0.1.0 from GitHub...
+⬇️   Fetching kylebrodeur/anti-slop-kit at tag v0.2.0 from GitHub...
 📦  Vendoring anti-slop plugin -> tools/oxlint/anti-slop
-📋  No Oxlint config found: write one wiring tools/oxlint/anti-slop (see https://github.com/kylebrodeur/anti-slop-kit/blob/v0.1.0/anti-slop/README.md).
+📋  No Oxlint config found: write one wiring tools/oxlint/anti-slop (see https://github.com/kylebrodeur/anti-slop-kit/blob/v0.2.0/anti-slop/README.md).
 🧠  Installing anti-slop guidance skill -> /tmp/consumer/.claude/skills/anti-slop/SKILL.md
 
-✅  Plugin vendored. Remaining manual steps:
+✅  Plugin vendored from kylebrodeur/anti-slop-kit, source: tag v0.2.0. Remaining manual steps:
     1. Install dev deps (keep versions in lockstep):
          npm add -D oxlint@1.85.0 @oxlint/plugins@1.80.0
     2. Add a script:  "lint:anti-slop": "oxlint -c oxlint.config.ts src"
